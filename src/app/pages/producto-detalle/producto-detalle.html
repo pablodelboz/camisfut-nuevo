@@ -1,1 +1,34 @@
-<p>producto-detalle works!</p>
+<a routerLink="/" class="btn btn-link px-0 mb-3">← Volver al catálogo</a>
+
+@if (producto(); as p) {
+  <div class="row g-5">
+    <div class="col-md-6">
+      <img [src]="'/img/' + p.imagen_url" [alt]="p.nombre" class="img-fluid rounded shadow-sm foto" />
+    </div>
+
+    <div class="col-md-6">
+      <h1>{{ p.nombre }}</h1>
+      <p class="text-muted">{{ nombresCategorias(p.categoriasIds) }}</p>
+
+      <p class="display-6 fw-bold text-success">{{ p.precio | number: '1.2-2' }} €</p>
+
+      @if (p.stock > 0) {
+        <p class="text-success">En stock ({{ p.stock }} unidades)</p>
+        <button class="btn btn-success btn-lg" (click)="anadirAlCarrito(p)">🛒 Añadir al carrito</button>
+      } @else {
+        <p class="text-danger">Agotada</p>
+        <button class="btn btn-secondary btn-lg" disabled>No disponible</button>
+      }
+
+      @if (mensaje()) {
+        <div class="alert alert-success mt-3">
+          {{ mensaje() }} <a routerLink="/carrito" class="alert-link">Ver carrito</a>
+        </div>
+      }
+    </div>
+  </div>
+} @else if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+} @else {
+  <p class="text-muted">Cargando...</p>
+}

@@ -1,9 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { CarritoService } from '../../services/carrito.service';
 
 @Component({
-  imports: [],
   selector: 'app-carrito',
-  styleUrl: './carrito.css',
+  imports: [DecimalPipe, RouterLink],
   templateUrl: './carrito.html',
+  styleUrl: './carrito.css',
 })
-export class Carrito {}
+export class Carrito {
+  carrito = inject(CarritoService);
+}
