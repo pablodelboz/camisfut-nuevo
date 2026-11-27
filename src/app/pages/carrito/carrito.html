@@ -1,5 +1,11 @@
 <h1 class="mb-4">Mi carrito</h1>
 
+@if (mensaje()) {
+  <div class="alert alert-success">
+    {{ mensaje() }} <a routerLink="/mis-pedidos" class="alert-link">Ver mis pedidos</a>
+  </div>
+}
+
 @if (carrito.items().length === 0) {
   <div class="alert alert-secondary">
     Tu carrito está vacío. <a routerLink="/" class="alert-link">Ver camisetas</a>
@@ -45,8 +51,16 @@
     <button class="btn btn-outline-danger" (click)="carrito.vaciar()">Vaciar carrito</button>
     <div class="text-end">
       <p class="fs-4 fw-bold mb-2">Total: {{ carrito.totalPrecio() | number: '1.2-2' }} €</p>
-      <button class="btn btn-success btn-lg" disabled>Finalizar pedido</button>
-      <p class="text-muted small mt-1">Para finalizar el pedido tendrás que iniciar sesión</p>
+
+      @if (auth.usuario()) {
+        <button class="btn btn-success btn-lg" (click)="finalizarPedido()">Finalizar pedido</button>
+      } @else {
+        <a class="btn btn-success btn-lg" routerLink="/login">Inicia sesión para comprar</a>
+      }
+
+      @if (error()) {
+        <p class="text-danger mt-2">{{ error() }}</p>
+      }
     </div>
   </div>
 }

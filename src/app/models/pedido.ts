@@ -1,10 +1,10 @@
 import { DetallePedido } from './detalle-pedido';
 
 export interface Pedido {
-  id: number;
+  id?: number;
   idUsuario: number;
-  fecha: string;
+  fecha?: string;
   total: number;
-  estado: string;
+  estado?: string;
   detalles: DetallePedido[];
 }
