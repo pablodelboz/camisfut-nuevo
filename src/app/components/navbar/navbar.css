@@ -13,6 +13,9 @@
   color: gold;
 }
 
-.enlaces .btn {
+.enlaces .btn,
+.enlaces .btn:hover {
   color: black;
+  background-color: #ffc107;
+  border-color: #ffc107;
 }
