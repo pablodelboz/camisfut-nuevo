@@ -1,1 +1,11 @@
-<p>registro works!</p>
+<h1>Crear cuenta</h1>
+
+<form (ngSubmit)="registrarse()">
+  <p>Nombre: <input name="nombre" [(ngModel)]="nombre" /></p>
+  <p>Email: <input type="email" name="email" [(ngModel)]="email" /></p>
+  <p>Contraseña: <input type="password" name="password" [(ngModel)]="password" /></p>
+  <p style="color: red">{{ error() }}</p>
+  <button type="submit">Registrarme</button>
+</form>
+
+<p>¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>

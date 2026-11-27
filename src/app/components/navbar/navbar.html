@@ -5,6 +5,12 @@
     <a routerLink="/">Catálogo</a>
     <a routerLink="/mis-pedidos">Mis pedidos</a>
     <a routerLink="/carrito">Carrito ({{ carrito.totalUnidades() }})</a>
-    <a class="btn btn-warning" routerLink="/login">Entrar</a>
+
+    @if (auth.usuario()) {
+      <span class="text-white ms-3">Hola, {{ auth.usuario()?.nombre }}</span>
+      <button class="btn btn-warning ms-3" (click)="salir()">Salir</button>
+    } @else {
+      <a class="btn btn-warning" routerLink="/login">Entrar</a>
+    }
   </div>
 </nav>
