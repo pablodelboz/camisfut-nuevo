@@ -7,6 +7,7 @@ import { PedidoService } from '../../services/pedido.service';
 import { Pedido } from '../../models/pedido';
 import { DetallePedido } from '../../models/detalle-pedido';
 
+// Pagina del carrito: muestra las camisetas añadidas y permite hacer el pedido
 @Component({
   selector: 'app-carrito',
   imports: [DecimalPipe, RouterLink],
@@ -25,11 +26,13 @@ export class Carrito {
   finalizarPedido() {
     const usuario = this.auth.usuario();
 
+    // Si no ha iniciado sesión, le mandamos al login
     if (usuario == null) {
       this.router.navigate(['/login']);
       return;
     }
 
+    // Cada camiseta del carrito se convierte en una línea del pedido
     let detalles: DetallePedido[] = [];
     for (let item of this.carrito.items()) {
       detalles.push({
@@ -46,6 +49,7 @@ export class Carrito {
       detalles: detalles,
     };
 
+    // Mandamos el pedido al backend y si va bien vaciamos el carrito
     this.pedidoService.crearPedido(pedido).subscribe({
       next: () => {
         this.carrito.vaciar();

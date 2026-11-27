@@ -1,5 +1,6 @@
 <h1 class="mb-4">Mi carrito</h1>
 
+<!-- Mensaje que aparece despues de hacer el pedido -->
 @if (mensaje()) {
   <div class="alert alert-success">
     {{ mensaje() }} <a routerLink="/mis-pedidos" class="alert-link">Ver mis pedidos</a>
@@ -22,6 +23,7 @@
     </tr>
     </thead>
     <tbody>
+    <!-- Una fila por cada camiseta del carrito -->
       @for (item of carrito.items(); track item.producto.id) {
         <tr>
           <td>
@@ -30,6 +32,7 @@
           </td>
           <td>{{ item.producto.precio | number: '1.2-2' }} €</td>
           <td>
+            <!-- Botones para quitar o añadir una unidad -->
             <div class="btn-group btn-group-sm">
               <button class="btn btn-outline-secondary"
                       (click)="carrito.cambiarCantidad(item.producto.id, item.cantidad - 1)">−</button>
@@ -52,6 +55,7 @@
     <div class="text-end">
       <p class="fs-4 fw-bold mb-2">Total: {{ carrito.totalPrecio() | number: '1.2-2' }} €</p>
 
+      <!-- Solo se puede finalizar el pedido si hay sesion iniciada -->
       @if (auth.usuario()) {
         <button class="btn btn-success btn-lg" (click)="finalizarPedido()">Finalizar pedido</button>
       } @else {

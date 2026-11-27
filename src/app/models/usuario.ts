@@ -1,7 +1,3 @@
-/**
- * Representa un usuario de CamisFut
- */
-
 export interface Usuario {
   id: number;
   email: string;

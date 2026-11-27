@@ -2,6 +2,8 @@ import { Injectable, computed, signal } from '@angular/core';
 import { Producto } from '../models/producto';
 import { ItemCarrito } from '../models/item-carrito';
 
+// Servicio del carrito. No se guarda en el backend, se guarda en el
+// navegador (localStorage) hasta que se hace el pedido
 @Injectable({
   providedIn: 'root',
 })
@@ -14,6 +16,7 @@ export class CarritoService {
     this.items().reduce((suma, item) => suma + item.producto.precio * item.cantidad, 0),
   );
 
+  // Si la camiseta ya estaba en el carrito le suma una unidad, si no la añade
   anadir(producto: Producto): void {
     const existente = this.items().find((item) => item.producto.id === producto.id);
 
@@ -25,6 +28,7 @@ export class CarritoService {
   }
 
   cambiarCantidad(idProducto: number, cantidad: number): void {
+    // Si la cantidad llega a 0 se quita del carrito
     if (cantidad <= 0) {
       this.quitar(idProducto);
       return;

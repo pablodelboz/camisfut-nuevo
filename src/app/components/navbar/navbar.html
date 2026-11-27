@@ -1,3 +1,4 @@
+<!-- Barra de navegacion, se muestra en todas las paginas -->
 <nav class="navbar navbar-dark px-4">
   <a class="navbar-brand" routerLink="/">CamisFut</a>
 
@@ -6,6 +7,7 @@
     <a routerLink="/mis-pedidos">Mis pedidos</a>
     <a routerLink="/carrito">Carrito ({{ carrito.totalUnidades() }})</a>
 
+    <!-- Si hay sesion iniciada se muestra el nombre y el boton de salir, si no el de entrar -->
     @if (auth.usuario()) {
       <span class="text-white ms-3">Hola, {{ auth.usuario()?.nombre }}</span>
       <button class="btn btn-warning ms-3" (click)="salir()">Salir</button>
