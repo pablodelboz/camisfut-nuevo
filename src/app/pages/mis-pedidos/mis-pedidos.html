@@ -1,1 +1,34 @@
-<p>mis-pedidos works!</p>
+<h1 class="mb-4">Mis pedidos</h1>
+
+@if (error()) {
+  <p class="text-danger">{{ error() }}</p>
+}
+
+@if (pedidos().length === 0) {
+  <div class="alert alert-secondary">
+    Todavía no has hecho ningún pedido. <a routerLink="/" class="alert-link">Ver camisetas</a>
+  </div>
+} @else {
+  <table class="table align-middle">
+    <thead>
+    <tr>
+      <th>Nº pedido</th>
+      <th>Fecha</th>
+      <th>Camisetas</th>
+      <th>Total</th>
+      <th>Estado</th>
+    </tr>
+    </thead>
+    <tbody>
+      @for (pedido of pedidos(); track pedido.id) {
+        <tr>
+          <td>#{{ pedido.id }}</td>
+          <td>{{ pedido.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
+          <td>{{ contarCamisetas(pedido) }}</td>
+          <td>{{ pedido.total | number: '1.2-2' }} €</td>
+          <td><span class="badge bg-warning text-dark">{{ pedido.estado }}</span></td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
