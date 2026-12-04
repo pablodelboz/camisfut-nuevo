@@ -26,8 +26,21 @@ export class ProductoService {
     return this.http.get<Producto[]>(`${this.url}/buscar`, { params: { nombre } });
   }
 
-  // Camisetas de una categoria
+  // Camisetas de una categoría
   getPorCategoria(idCategoria: number): Observable<Producto[]> {
     return this.http.get<Producto[]>(`${this.url}/categoria/${idCategoria}`);
+  }
+
+  // Crear, editar y borrar: solo puede hacerlo un admin (el token lo añade el interceptor)
+  crearProducto(producto: Producto) {
+    return this.http.post<Producto>(this.url, producto);
+  }
+
+  editarProducto(id: number, producto: Producto) {
+    return this.http.put<Producto>(`${this.url}/${id}`, producto);
+  }
+
+  borrarProducto(id: number) {
+    return this.http.delete(`${this.url}/${id}`);
   }
 }

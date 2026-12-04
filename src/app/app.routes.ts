@@ -5,7 +5,8 @@ import { Carrito } from './pages/carrito/carrito';
 import { Login } from './pages/login/login';
 import { Registro } from './pages/registro/registro';
 import { MisPedidos } from './pages/mis-pedidos/mis-pedidos';
-import { authGuard } from './guards/auth.guard';
+import { Admin } from './pages/admin/admin';
+import { authGuard, adminGuard } from './guards/auth.guard';
 
 // Rutas de la aplicación: qué página se muestra según la URL
 export const routes: Routes = [
@@ -16,5 +17,8 @@ export const routes: Routes = [
   { path: 'registro', component: Registro },
   // Solo se puede entrar con la sesión iniciada
   { path: 'mis-pedidos', component: MisPedidos, canActivate: [authGuard] },
+  // Solo pueden entrar los administradores
+  { path: 'admin', component: Admin, canActivate: [adminGuard] },
+  // Si la URL no existe, volvemos al inicio
   { path: '**', redirectTo: '' },
 ];

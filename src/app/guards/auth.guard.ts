@@ -18,3 +18,19 @@ export const authGuard: CanActivateFn = () => {
   // Si no hay sesión, le mandamos al login
   return router.createUrlTree(['/login']);
 };
+
+// Solo deja entrar si el usuario es administrador
+export const adminGuard: CanActivateFn = () => {
+  if (typeof localStorage === 'undefined') {
+    return true;
+  }
+
+  const auth = inject(AuthService);
+  const router = inject(Router);
+
+  if (auth.usuario()?.rol == 'admin') {
+    return true;
+  }
+  // Si no es admin, le mandamos al catálogo
+  return router.createUrlTree(['/']);
+};

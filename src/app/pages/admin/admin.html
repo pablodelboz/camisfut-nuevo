@@ -1,0 +1,57 @@
+<h1 class="mb-4">Administrar camisetas</h1>
+
+<!-- Formulario para crear o editar -->
+<div class="border rounded p-3 mb-4">
+  @if (idEditando() == null) {
+    <h4>Nueva camiseta</h4>
+  } @else {
+    <h4>Editando camiseta #{{ idEditando() }}</h4>
+  }
+
+  <form (ngSubmit)="guardar()">
+    <p>Nombre: <input name="nombre" [(ngModel)]="nombre" size="40" /></p>
+    <p>Precio: <input type="number" name="precio" [(ngModel)]="precio" step="0.01" /></p>
+    <p>Stock: <input type="number" name="stock" [(ngModel)]="stock" /></p>
+    <p>Imagen (nombre del archivo): <input name="imagen" [(ngModel)]="imagen" size="40" /></p>
+    <p>
+      Categoría:
+      <select name="idCategoria" [(ngModel)]="idCategoria">
+        @for (c of categorias(); track c.id) {
+          <option [ngValue]="c.id">{{ c.nombre }}</option>
+        }
+      </select>
+    </p>
+
+    <p class="text-danger">{{ error() }}</p>
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <button type="button" class="btn btn-secondary ms-2" (click)="limpiar()">Cancelar</button>
+  </form>
+</div>
+
+<!-- Lista de camisetas -->
+<table class="table align-middle">
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Nombre</th>
+    <th>Precio</th>
+    <th>Stock</th>
+    <th></th>
+  </tr>
+  </thead>
+  <tbody>
+    @for (p of productos(); track p.id) {
+      <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.nombre }}</td>
+        <td>{{ p.precio | number: '1.2-2' }} €</td>
+        <td>{{ p.stock }}</td>
+        <td>
+          <button class="btn btn-sm btn-outline-primary" (click)="editar(p)">Editar</button>
+          <button class="btn btn-sm btn-outline-danger ms-2" (click)="borrar(p)">Borrar</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
