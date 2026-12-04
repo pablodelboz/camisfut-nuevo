@@ -27,6 +27,40 @@
       }
     </div>
   </div>
+
+  <!-- Valoraciones de la camiseta -->
+  <h2 class="mt-5">Valoraciones</h2>
+
+  @if (auth.usuario() == null) {
+    <p><a routerLink="/login">Inicia sesión</a> para ver y escribir valoraciones.</p>
+  } @else {
+    @for (v of valoraciones(); track v.id) {
+      <div class="border rounded p-2 mb-2">
+        <strong>{{ v.puntuacion }}/5</strong> - {{ v.comentario }}
+      </div>
+    } @empty {
+      <p>Todavía no hay valoraciones.</p>
+    }
+
+    <h4 class="mt-4">Deja tu opinión</h4>
+    <form (ngSubmit)="valorar(p)">
+      <p>
+        Puntuación:
+        <select name="puntuacion" [(ngModel)]="puntuacion">
+          <option [ngValue]="5">5</option>
+          <option [ngValue]="4">4</option>
+          <option [ngValue]="3">3</option>
+          <option [ngValue]="2">2</option>
+          <option [ngValue]="1">1</option>
+        </select>
+      </p>
+      <p>
+        <textarea name="comentario" [(ngModel)]="comentario" rows="3" cols="50" placeholder="Escribe tu comentario"></textarea>
+      </p>
+      <p class="text-danger">{{ errorValoracion() }}</p>
+      <button type="submit" class="btn btn-success">Enviar valoración</button>
+    </form>
+  }
 } @else if (error()) {
   <div class="alert alert-danger">{{ error() }}</div>
 } @else {
