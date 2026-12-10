@@ -1,12 +1,14 @@
 <h1 class="mb-4">Catálogo</h1>
 
+<!-- Buscador -->
 <div class="input-group mb-3">
   <input #busqueda type="search" class="form-control" placeholder="Buscar camiseta..."
          (keyup.enter)="buscar(busqueda.value)" />
   <button class="btn btn-success" (click)="buscar(busqueda.value)">Buscar</button>
 </div>
 
-<div class="d-flex flex-wrap gap-2 mb-4">
+<!-- Filtro por categorías -->
+<div class="d-flex flex-wrap gap-2 mb-3">
   <button class="btn btn-sm"
           [class.btn-success]="categoriaSeleccionada() === null"
           [class.btn-outline-success]="categoriaSeleccionada() !== null"
@@ -24,27 +26,43 @@
   }
 </div>
 
+<!-- Ordenar -->
+<div class="mb-4">
+  Ordenar por:
+  <select #selectOrden class="form-select d-inline-block w-auto ms-2" (change)="cambiarOrden(selectOrden.value)">
+    <option value="">Sin ordenar</option>
+    <option value="precio-asc">Precio: de menor a mayor</option>
+    <option value="precio-desc">Precio: de mayor a menor</option>
+    <option value="nombre">Nombre</option>
+  </select>
+</div>
+
+@if (mensaje()) {
+  <div class="alert alert-success">{{ mensaje() }}</div>
+}
+
 @if (cargando()) {
   <p class="text-muted">Cargando camisetas...</p>
 } @else if (error()) {
   <div class="alert alert-danger">{{ error() }}</div>
 } @else {
   <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
-    @for (producto of productos(); track producto.id) {
+    @for (producto of productosPagina(); track producto.id) {
       <div class="col">
-        <div class="card h-100 shadow-sm">
-          <a [routerLink]="['/producto', producto.id]">
-            <img [src]="'/img/' + producto.imagen_url" class="card-img-top" [alt]="producto.nombre" />
-          </a>
-          <div class="card-body d-flex flex-column">
-            <h5 class="card-title">{{ producto.nombre }}</h5>
-            <p class="fs-5 fw-bold text-success">{{ producto.precio | number: '1.2-2' }} €</p>
-            <a class="btn btn-success mt-auto" [routerLink]="['/producto', producto.id]">Ver camiseta</a>
-          </div>
-        </div>
+        <!-- Componente reutilizable: le pasamos la camiseta y escuchamos su evento -->
+        <app-tarjeta-producto [producto]="producto" (anadir)="anadirAlCarrito($event)" />
       </div>
     } @empty {
       <p class="text-muted">No se ha encontrado ninguna camiseta.</p>
     }
   </div>
+
+  <!-- Paginación -->
+  @if (totalPaginas() > 1) {
+    <div class="d-flex justify-content-center align-items-center gap-3 mt-4">
+      <button class="btn btn-outline-success" [disabled]="pagina() === 1" (click)="paginaAnterior()">Anterior</button>
+      <span>Página {{ pagina() }} de {{ totalPaginas() }}</span>
+      <button class="btn btn-outline-success" [disabled]="pagina() === totalPaginas()" (click)="paginaSiguiente()">Siguiente</button>
+    </div>
+  }
 }

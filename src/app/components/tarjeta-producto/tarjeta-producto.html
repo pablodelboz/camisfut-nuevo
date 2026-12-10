@@ -1,0 +1,16 @@
+<div class="card h-100 shadow-sm">
+  <a [routerLink]="['/producto', producto().id]">
+    <img [src]="'/img/' + producto().imagen_url" class="card-img-top" [alt]="producto().nombre" />
+  </a>
+  <div class="card-body d-flex flex-column">
+    <h5 class="card-title">{{ producto().nombre }}</h5>
+    <p class="fs-5 fw-bold text-success">{{ producto().precio | number: '1.2-2' }} €</p>
+
+    <div class="mt-auto d-flex gap-2">
+      <a class="btn btn-outline-success flex-fill" [routerLink]="['/producto', producto().id]">Ver</a>
+      <button class="btn btn-success flex-fill" [disabled]="producto().stock <= 0" (click)="pulsarAnadir()">
+        Añadir
+      </button>
+    </div>
+  </div>
+</div>

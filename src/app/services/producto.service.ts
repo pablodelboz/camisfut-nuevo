@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Producto } from '../models/producto';
+import { environment } from '../../environments/environment';
 
 // Servicio que pide las camisetas al backend
 @Injectable({
@@ -9,7 +10,7 @@ import { Producto } from '../models/producto';
 })
 export class ProductoService {
   private http = inject(HttpClient);
-  private url = '/api/productos';
+  private url = environment.apiUrl + '/productos';
 
   // Todas las camisetas
   getProductos(): Observable<Producto[]> {
