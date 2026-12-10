@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { PedidoService } from '../../services/pedido.service';
 import { AuthService } from '../../services/auth.service';
 import { Pedido } from '../../models/pedido';
+import { contarUnidades } from '../../utils/funciones';
 
 // Página con los pedidos del usuario que ha iniciado sesión
 @Component({
@@ -17,40 +18,33 @@ export class MisPedidos implements OnInit {
   private auth = inject(AuthService);
 
   pedidos = signal<Pedido[]>([]);
+  cargando = signal(true);
   error = signal('');
 
   ngOnInit() {
-    const usuario = this.auth.usuario();
-    if (usuario == null) {
+    const sesion = this.auth.sesion();
+    if (sesion == null) {
       return;
     }
 
     this.pedidoService.getPedidos().subscribe({
       next: (datos) => {
-        // Nos quedamos solo con los pedidos de este usuario
-        let misPedidos: Pedido[] = [];
-        for (let p of datos) {
-          if (p.idUsuario == usuario.id) {
-            misPedidos.push(p);
-          }
-        }
-        // Los más recientes primero
-        this.pedidos.set(misPedidos.reverse());
+        // Nos quedamos con los pedidos de este usuario y los ordenamos (más nuevos primero)
+        const misPedidos = datos
+          .filter((p) => p.idUsuario == sesion.getId())
+          .sort((a, b) => (b.id ?? 0) - (a.id ?? 0));
+        this.pedidos.set(misPedidos);
+        this.cargando.set(false);
       },
       error: () => {
         this.error.set('No se han podido cargar los pedidos');
+        this.cargando.set(false);
       },
     });
   }
 
-  // Suma las unidades de todas las líneas del pedido
+  // Usa la función propia de utils
   contarCamisetas(pedido: Pedido): number {
-    let total = 0;
-    if (pedido.detalles != null) {
-      for (let d of pedido.detalles) {
-        total += d.cantidad;
-      }
-    }
-    return total;
+    return contarUnidades(pedido);
   }
 }

@@ -1,0 +1,51 @@
+<h1 class="mb-2">Tablero de pedidos</h1>
+
+<!-- Se actualiza solo cada 10 segundos -->
+<p class="text-muted">
+  Se actualiza automáticamente cada 10 segundos.
+  @if (ultimaActualizacion()) {
+    Última actualización: {{ ultimaActualizacion() | date: 'HH:mm:ss' }}
+  }
+</p>
+
+@if (mensaje()) {
+  <div class="alert alert-success">{{ mensaje() }}</div>
+}
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+
+@if (cargando()) {
+  <p class="text-muted">Cargando pedidos...</p>
+} @else {
+  <div class="row g-3">
+    <!-- Una columna por cada estado -->
+    @for (estado of estados; track estado) {
+      <div class="col-md-3">
+        <h5 class="text-capitalize">{{ estado }} ({{ pedidosDe(estado).length }})</h5>
+
+        @for (pedido of pedidosDe(estado); track pedido.id) {
+          <div class="card mb-2">
+            <div class="card-body p-2">
+              <strong>#{{ pedido.id }}</strong> · {{ pedido.fecha | date: 'dd/MM HH:mm' }}<br />
+              {{ unidades(pedido) }} camisetas · {{ pedido.total | number: '1.2-2' }} €
+
+              <div class="mt-2">
+                @if (siguiente(pedido)) {
+                  <button class="btn btn-sm btn-success" (click)="avanzar(pedido)">
+                    Pasar a {{ siguiente(pedido) }}
+                  </button>
+                }
+                @if (estado == 'pendiente') {
+                  <button class="btn btn-sm btn-outline-danger ms-1" (click)="cancelar(pedido)">Cancelar</button>
+                }
+              </div>
+            </div>
+          </div>
+        } @empty {
+          <p class="text-muted small">No hay pedidos.</p>
+        }
+      </div>
+    }
+  </div>
+}

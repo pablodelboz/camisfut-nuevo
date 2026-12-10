@@ -4,7 +4,9 @@
   <p>Email: <input type="email" name="email" [(ngModel)]="email" /></p>
   <p>Contraseña: <input type="password" name="password" [(ngModel)]="password" /></p>
   <p style="color: red">{{ error() }}</p>
-  <button type="submit">Entrar</button>
+  <button type="submit" class="btn btn-success" [disabled]="cargando()">
+    {{ cargando() ? 'Entrando...' : 'Entrar' }}
+  </button>
 </form>
 
 <p>¿No tienes cuenta? <a routerLink="/registro">Regístrate</a></p>

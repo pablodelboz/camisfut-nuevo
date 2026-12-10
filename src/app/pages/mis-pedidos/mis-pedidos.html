@@ -1,10 +1,10 @@
 <h1 class="mb-4">Mis pedidos</h1>
 
-@if (error()) {
-  <p class="text-danger">{{ error() }}</p>
-}
-
-@if (pedidos().length === 0) {
+@if (cargando()) {
+  <p class="text-muted">Cargando pedidos...</p>
+} @else if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+} @else if (pedidos().length === 0) {
   <div class="alert alert-secondary">
     Todavía no has hecho ningún pedido. <a routerLink="/" class="alert-link">Ver camisetas</a>
   </div>

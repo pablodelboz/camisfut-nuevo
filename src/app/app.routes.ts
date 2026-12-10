@@ -7,6 +7,7 @@ import { Registro } from './pages/registro/registro';
 import { MisPedidos } from './pages/mis-pedidos/mis-pedidos';
 import { Admin } from './pages/admin/admin';
 import { authGuard, adminGuard } from './guards/auth.guard';
+import { AdminPedidos } from './pages/admin-pedidos/admin-pedidos';
 
 // Rutas de la aplicación: qué página se muestra según la URL
 export const routes: Routes = [
@@ -21,4 +22,6 @@ export const routes: Routes = [
   { path: 'admin', component: Admin, canActivate: [adminGuard] },
   // Si la URL no existe, volvemos al inicio
   { path: '**', redirectTo: '' },
+  // Tablero de pedidos, solo para administradores
+  { path: 'admin/pedidos', component: AdminPedidos, canActivate: [adminGuard] },
 ];
