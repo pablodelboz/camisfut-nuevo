@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { CategoriaProducto } from '../models/categoria-producto';
+import { environment } from '../../environments/environment';
 
 // Servicio que pide las categorías al backend
 @Injectable({
@@ -10,8 +11,8 @@ import { CategoriaProducto } from '../models/categoria-producto';
 export class CategoriaService {
   private http = inject(HttpClient);
 
-  // Devuelve todas las categorias
+  // Devuelve todas las categorías
   getCategorias(): Observable<CategoriaProducto[]> {
-    return this.http.get<CategoriaProducto[]>('/api/categorias');
+    return this.http.get<CategoriaProducto[]>(environment.apiUrl + '/categorias');
   }
 }

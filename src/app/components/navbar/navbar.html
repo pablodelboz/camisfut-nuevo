@@ -7,14 +7,14 @@
     <a routerLink="/mis-pedidos">Mis pedidos</a>
     <a routerLink="/carrito">Carrito ({{ carrito.totalUnidades() }})</a>
 
-    <!-- El enlace de admin solo lo ven los administradores -->
-    @if (auth.usuario()?.rol == 'admin') {
+    <!-- Los enlaces de admin solo los ven los administradores -->
+    @if (auth.sesion()?.puedeAdministrar()) {
       <a routerLink="/admin">Admin</a>
     }
 
-    <!-- Si hay sesion iniciada se muestra el nombre y el boton de salir, si no el de entrar -->
-    @if (auth.usuario()) {
-      <span class="text-white ms-3">Hola, {{ auth.usuario()?.nombre }}</span>
+    <!-- Si hay sesion iniciada se muestra el saludo y el boton de salir, si no el de entrar -->
+    @if (auth.sesion(); as sesion) {
+      <span class="text-white ms-3">{{ sesion.getSaludo() }}</span>
       <button class="btn btn-warning ms-3" (click)="salir()">Salir</button>
     } @else {
       <a class="btn btn-warning" routerLink="/login">Entrar</a>

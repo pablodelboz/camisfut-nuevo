@@ -12,7 +12,7 @@ export const authGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
   const router = inject(Router);
 
-  if (auth.usuario() != null) {
+  if (auth.sesion() != null) {
     return true;
   }
   // Si no hay sesión, le mandamos al login
@@ -28,7 +28,8 @@ export const adminGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
   const router = inject(Router);
 
-  if (auth.usuario()?.rol == 'admin') {
+  // puedeAdministrar() devuelve true en Administrador y false en Cliente (polimorfismo)
+  if (auth.sesion()?.puedeAdministrar()) {
     return true;
   }
   // Si no es admin, le mandamos al catálogo
