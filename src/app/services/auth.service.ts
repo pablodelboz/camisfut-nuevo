@@ -1,4 +1,4 @@
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Usuario } from '../models/usuario';
 import { UsuarioSesion, crearUsuarioSesion } from '../models/usuario-sesion';
@@ -14,20 +14,29 @@ export class AuthService {
   // Usuario que ha iniciado sesión (null si no hay nadie)
   usuario = signal<Usuario | null>(null);
 
-  // El mismo usuario como objeto de la clase Cliente o Administrador
-  sesion = computed<UsuarioSesion | null>(() => {
+  // Devuelve el usuario como objeto de la clase Cliente o Administrador
+  sesion(): UsuarioSesion | null {
     const datos = this.usuario();
     if (datos == null) {
       return null;
     }
     return crearUsuarioSesion(datos);
-  });
+  }
+
+  // true si el usuario conectado es administrador
+  esAdmin(): boolean {
+    const sesion = this.sesion();
+    if (sesion == null) {
+      return false;
+    }
+    return sesion.puedeAdministrar();
+  }
 
   constructor() {
     // Al recargar la página recuperamos el usuario guardado (en el servidor no hay localStorage)
     if (typeof localStorage !== 'undefined') {
       const guardado = localStorage.getItem('usuario');
-      if (guardado) {
+      if (guardado != null) {
         this.usuario.set(JSON.parse(guardado));
       }
     }

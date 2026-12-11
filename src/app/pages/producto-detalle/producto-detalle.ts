@@ -11,7 +11,6 @@ import { CarritoService } from '../../services/carrito.service';
 import { ValoracionService } from '../../services/valoracion.service';
 import { AuthService } from '../../services/auth.service';
 
-// Página con la ficha de una camiseta
 @Component({
   selector: 'app-producto-detalle',
   imports: [DecimalPipe, FormsModule, RouterLink],
@@ -63,10 +62,16 @@ export class ProductoDetalle implements OnInit {
 
   // Devuelve los nombres de las categorías del producto: "Liga, Retro"
   nombresCategorias(ids: number[]): string {
-    return this.categorias()
-      .filter((c) => ids.includes(c.id))
-      .map((c) => c.nombre)
-      .join(', ');
+    let nombres = '';
+    for (let categoria of this.categorias()) {
+      if (ids.includes(categoria.id)) {
+        if (nombres != '') {
+          nombres = nombres + ', ';
+        }
+        nombres = nombres + categoria.nombre;
+      }
+    }
+    return nombres;
   }
 
   // Añade la camiseta al carrito y muestra un mensaje

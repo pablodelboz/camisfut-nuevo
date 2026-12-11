@@ -3,9 +3,7 @@ import { Producto } from '../models/producto';
 import { ItemCarrito } from '../models/item-carrito';
 import { Carrito } from '../models/carrito';
 
-// Servicio del carrito. No se guarda en el backend, se guarda en el
-// navegador (localStorage) hasta que se hace el pedido.
-// La lógica está en la clase Carrito; el servicio la usa y avisa a las vistas.
+
 @Injectable({
   providedIn: 'root',
 })
@@ -51,8 +49,13 @@ export class CarritoService {
 
   // Al arrancar, recupera el carrito guardado
   private cargar(): ItemCarrito[] {
-    if (typeof localStorage === 'undefined') return [];
+    if (typeof localStorage === 'undefined') {
+      return [];
+    }
     const guardado = localStorage.getItem('carrito');
-    return guardado ? JSON.parse(guardado) : [];
+    if (guardado == null) {
+      return [];
+    }
+    return JSON.parse(guardado);
   }
 }

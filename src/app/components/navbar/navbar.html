@@ -8,7 +8,7 @@
     <a routerLink="/carrito">Carrito ({{ carrito.totalUnidades() }})</a>
 
     <!-- Los enlaces de admin solo los ven los administradores -->
-    @if (auth.sesion()?.puedeAdministrar()) {
+    @if (auth.esAdmin()) {
       <a routerLink="/admin">Admin</a>
       <a routerLink="/admin/pedidos">Pedidos</a>
     }

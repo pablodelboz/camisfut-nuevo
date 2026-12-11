@@ -39,9 +39,10 @@ export class Login {
 
         // 2. Buscamos los datos del usuario por su email
         this.authService.getUsuarios().subscribe((usuarios) => {
-          const usuario = usuarios.find((u) => u.email == this.email);
-          if (usuario) {
-            this.authService.guardarUsuario(usuario);
+          for (let usuario of usuarios) {
+            if (usuario.email == this.email) {
+              this.authService.guardarUsuario(usuario);
+            }
           }
           // 3. Volvemos al catálogo
           this.router.navigate(['/']);

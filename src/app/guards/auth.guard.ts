@@ -4,7 +4,7 @@ import { AuthService } from '../services/auth.service';
 
 // Solo deja entrar si hay un usuario con la sesión iniciada
 export const authGuard: CanActivateFn = () => {
-  // En el servidor (SSR) no sabemos si hay sesión, dejamos pasar y lo comprueba el navegador
+  // En el servidor no sabemos si hay sesión, dejamos pasar y lo comprueba el navegador
   if (typeof localStorage === 'undefined') {
     return true;
   }
@@ -29,7 +29,8 @@ export const adminGuard: CanActivateFn = () => {
   const router = inject(Router);
 
   // puedeAdministrar() devuelve true en Administrador y false en Cliente (polimorfismo)
-  if (auth.sesion()?.puedeAdministrar()) {
+  // esAdmin() usa puedeAdministrar(), que es true en Administrador y false en Cliente
+  if (auth.esAdmin()) {
     return true;
   }
   // Si no es admin, le mandamos al catálogo

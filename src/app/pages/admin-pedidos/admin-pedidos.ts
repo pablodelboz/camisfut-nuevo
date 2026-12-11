@@ -3,10 +3,9 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 import { Subscription, timer } from 'rxjs';
 import { Pedido } from '../../models/pedido';
 import { PedidoService } from '../../services/pedido.service';
-import { agruparPorEstado, contarUnidades, siguienteEstado } from '../../utils/funciones';
+import { contarUnidades, pedidosPorEstado, siguienteEstado } from '../../utils/funciones';
 
-// Tablero de pedidos para el administrador
-// Se actualiza solo cada 10 segundos y permite cambiar el estado de los pedidos
+
 @Component({
   selector: 'app-admin-pedidos',
   imports: [DatePipe, DecimalPipe],
@@ -19,8 +18,8 @@ export class AdminPedidos implements OnInit, OnDestroy {
   // Los estados en el orden en que se muestran las columnas
   estados = ['pendiente', 'enviado', 'entregado', 'cancelado'];
 
-  // Pedidos agrupados por estado: { pendiente: [...], enviado: [...], ... }
-  grupos = signal<Record<string, Pedido[]>>({});
+  // Todos los pedidos, luego se reparten en columnas por estado
+  pedidos = signal<Pedido[]>([]);
   cargando = signal(true);
   error = signal('');
   mensaje = signal('');
@@ -40,15 +39,17 @@ export class AdminPedidos implements OnInit, OnDestroy {
 
   // Al salir de la página paramos el temporizador
   ngOnDestroy() {
-    this.temporizador?.unsubscribe();
+    if (this.temporizador != null) {
+      this.temporizador.unsubscribe();
+    }
   }
 
   cargarPedidos() {
     this.pedidoService.getPedidos().subscribe({
       next: (datos) => {
         // Los más nuevos primero
-        const ordenados = [...datos].sort((a, b) => (b.id ?? 0) - (a.id ?? 0));
-        this.grupos.set(agruparPorEstado(ordenados));
+        datos.sort((a, b) => Number(b.id) - Number(a.id));
+        this.pedidos.set(datos);
         this.ultimaActualizacion.set(new Date());
         this.error.set('');
         this.cargando.set(false);
@@ -60,9 +61,9 @@ export class AdminPedidos implements OnInit, OnDestroy {
     });
   }
 
-  // Pedidos de una columna
+  // Pedidos de una columna agrupados por estado
   pedidosDe(estado: string): Pedido[] {
-    return this.grupos()[estado] ?? [];
+    return pedidosPorEstado(this.pedidos(), estado);
   }
 
   unidades(pedido: Pedido): number {
@@ -70,14 +71,14 @@ export class AdminPedidos implements OnInit, OnDestroy {
   }
 
   // Siguiente estado del pedido
-  siguiente(pedido: Pedido): string | null {
-    return siguienteEstado(pedido.estado ?? 'pendiente');
+  siguiente(pedido: Pedido): string {
+    return siguienteEstado(String(pedido.estado));
   }
 
-  // Pasa el pedido al siguiente estado: pendiente -> enviado -> entregado
+  // Pasa el pedido al siguiente estado
   avanzar(pedido: Pedido) {
     const nuevoEstado = this.siguiente(pedido);
-    if (nuevoEstado == null || pedido.id == undefined) {
+    if (nuevoEstado == '' || pedido.id == undefined) {
       return;
     }
     this.cambiarEstado(pedido.id, nuevoEstado);

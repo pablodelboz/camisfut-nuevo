@@ -1,4 +1,4 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { Producto } from '../../models/producto';
 import { CategoriaProducto } from '../../models/categoria-producto';
 import { ProductoService } from '../../services/producto.service';
@@ -7,8 +7,6 @@ import { CarritoService } from '../../services/carrito.service';
 import { TarjetaProducto } from '../../components/tarjeta-producto/tarjeta-producto';
 import { calcularTotalPaginas, ordenarProductos, paginar } from '../../utils/funciones';
 
-// Página principal: lista de camisetas con buscador, filtro por categorías,
-// ordenación y paginación
 @Component({
   selector: 'app-catalogo',
   imports: [TarjetaProducto],
@@ -32,12 +30,16 @@ export class Catalogo implements OnInit {
   pagina = signal(1);
   porPagina = 12;
 
-  // computed: se recalculan solos cuando cambian los productos, el orden o la página
-  productosOrdenados = computed(() => ordenarProductos(this.productos(), this.orden()));
-  productosPagina = computed(() =>
-    paginar(this.productosOrdenados(), this.pagina(), this.porPagina),
-  );
-  totalPaginas = computed(() => calcularTotalPaginas(this.productos().length, this.porPagina));
+  // Camisetas de la página actual, ya ordenadas
+  productosPagina(): Producto[] {
+    const ordenados = ordenarProductos(this.productos(), this.orden());
+    return paginar(ordenados, this.pagina(), this.porPagina);
+  }
+
+  // Número de páginas que hay
+  totalPaginas(): number {
+    return calcularTotalPaginas(this.productos().length, this.porPagina);
+  }
 
   // Se ejecuta al abrir la página
   ngOnInit(): void {
