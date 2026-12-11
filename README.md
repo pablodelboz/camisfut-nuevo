@@ -1,59 +1,55 @@
-# CamisfutNuevo
+# CamisFut - Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.2.
+Tienda online de camisetas de fútbol hecha con Angular 22.
+Consume la API REST del backend de CamisFut (Spring Boot + PostgreSQL).
 
-## Development server
+## Requisitos
 
-To start a local development server, run:
+- Node.js 20 o superior
+- Backend de CamisFut arrancado en http://localhost:8081
 
-```bash
-ng serve
-```
+## Instalación y arranque
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+1. Instalar las dependencias:
 
-## Code scaffolding
+   npm install
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+2. Arrancar el servidor de desarrollo:
 
-```bash
-ng generate component component-name
-```
+   npm start
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+3. Abrir http://localhost:4200
 
-```bash
-ng generate --help
-```
+Las peticiones a /api se redirigen al backend con proxy.conf.json, así que no hace falta configurar CORS.
+La URL de la API está en src/environments.
 
-## Building
+## Usuarios y roles
 
-To build the project run:
+- Sin sesión: puede ver el catálogo, buscar, filtrar y añadir al carrito.
+- Cliente: además puede hacer pedidos, ver sus pedidos y valorar camisetas.
+- Administrador: además puede crear, editar y borrar camisetas y gestionar el estado de los pedidos.
 
-```bash
-ng build
-```
+El registro crea usuarios con rol "cliente". Para tener un administrador hay que cambiar el rol en la base de datos:
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+UPDATE camisfut.usuarios SET rol = 'admin' WHERE email = 'admin@camisfut.com';
 
-## Running unit tests
+## Funcionalidades
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- Catálogo con buscador, filtro por categorías, ordenación y paginación
+- Ficha de cada camiseta con sus valoraciones
+- Carrito guardado en el navegador (localStorage)
+- Registro e inicio de sesión con token JWT
+- Finalizar pedido y ver mis pedidos
+- Panel de administración de camisetas (crear, editar, borrar)
+- Tablero de pedidos que se actualiza automáticamente cada 10 segundos
 
-```bash
-ng test
-```
+## Estructura
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- models: interfaces con los datos de la API y clases (Carrito, UsuarioSesion, Cliente, Administrador)
+- services: peticiones a la API y lógica del carrito y la sesión
+- pages: páginas de la aplicación
+- components: barra de navegación y tarjeta de producto reutilizable
+- guards: protegen las rutas según la sesión y el rol
+- interceptors: añaden el token a las peticiones y cierran la sesión si caduca
+- utils: funciones propias documentadas con JSDoc
+- environments: URL de la API para desarrollo y producción
